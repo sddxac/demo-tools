@@ -641,7 +641,7 @@
             tStart: "Start", tBadMin: "Please enter minutes greater than 0",
             footTitle: "Want a tool of your own?",
             footDesc: "Tell me the problem you want solved, who will use it, and when you need it. I will confirm whether it can be done and the price before you commit.",
-            contact: "Contact: message me on Fiverr / Upwork",
+            contact: "",
             work1Name: "Delivered work · Kids Learning Park",
             work1Desc: "Kids learning TV app: phonics, maths, picture books and science Q&A",
             work2Name: "Delivered work · Little Panda Chinese",
@@ -1092,6 +1092,7 @@
             opt.value = opt.getAttribute(LANG === "zh" ? "data-cny" : "data-usd");
           });
           $("lang-toggle").textContent = LANG === "zh" ? "EN" : "中文";
+          document.querySelector(".footer .contact").style.display = t("contact") ? "" : "none";
           if (save) { try { localStorage.setItem("demo-lang", LANG); } catch (e) {} }
           updateQuote();
           fillCats();
