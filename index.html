@@ -514,7 +514,7 @@
       <footer class="footer">
         <h2 data-i18n="footTitle">想做一个自己的小工具？</h2>
         <p data-i18n="footDesc">把需求发我：想解决什么问题、给谁用、大概什么时候要。先确认能不能做、多少钱，再决定要不要下单。</p>
-        <span class="contact" data-i18n="contact">联系方式：闲鱼私信</span>
+        <a class="contact" id="contact-link" data-i18n="contact">联系方式：闲鱼私信</a>
         <div class="works">
           <a class="work" href="https://github.com/sddxac/kids-tv-learning" target="_blank" rel="noopener">
             <div class="wname" data-i18n="work1Name">已交付作品 · 儿童学习乐园</div>
@@ -641,7 +641,7 @@
             tStart: "Start", tBadMin: "Please enter minutes greater than 0",
             footTitle: "Want a tool of your own?",
             footDesc: "Tell me the problem you want solved, who will use it, and when you need it. I will confirm whether it can be done and the price before you commit.",
-            contact: "",
+            contact: "Contact me on Fiverr",
             work1Name: "Delivered work · Kids Learning Park",
             work1Desc: "Kids learning TV app: phonics, maths, picture books and science Q&A",
             work2Name: "Delivered work · Little Panda Chinese",
@@ -1092,7 +1092,10 @@
             opt.value = opt.getAttribute(LANG === "zh" ? "data-cny" : "data-usd");
           });
           $("lang-toggle").textContent = LANG === "zh" ? "EN" : "中文";
-          document.querySelector(".footer .contact").style.display = t("contact") ? "" : "none";
+          var cl = document.querySelector(".footer .contact");
+          cl.style.display = t("contact") ? "" : "none";
+          if (LANG === "en") { cl.href = "http://www.fiverr.com/s/2pAV9jr"; cl.target = "_blank"; cl.rel = "noopener"; }
+          else { cl.removeAttribute("href"); }
           if (save) { try { localStorage.setItem("demo-lang", LANG); } catch (e) {} }
           updateQuote();
           fillCats();
